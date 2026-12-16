@@ -1,26 +1,26 @@
-# 課題 12-2: 日付
+# 課題 12-2: 日時API（LocalDateTime による反応終了時刻の算出）
 
 ### 課題の説明
 
 バイオテクノロジー実習の資料に目を通していたところ、「試料の準備を終えてから反応が完了するまで31時間インキュベータ内に放置してから観察する」と書かれていた。しかし、暗算でその時刻を計算して間違うと再実験になってしまう。
 
-そこで、以下の2つのメンバを持つ `Observation` クラスを定義し、教科書の「練習問題15-4」および「実行結果の例」を参考にして、**引数 `now` で受け取った日時からフィールド `waitHour` 時間後の日時**を計算し、指定された書式の文字列として返す `getReactionTime` メソッドを作成しなさい。
+そこで、以下の2つのメンバを持つ `Observation` クラスを定義し、LMSの解説（`LocalDateTime` クラス・`ProgCPra15x`）を参考にして、**引数 `t1`（または `now`） で受け取った日時からフィールド `waitHour` 時間後の日時**を計算し、指定された書式の文字列として返す `getReactionTime` メソッドを作成しなさい。
+
+`ProgC2.main()` を実行したとき、実行結果の例のようになるように `Observation.java` を作成しなさい。
 
 ### Observationクラスのメンバ
-| フィールド名   | 型   | 初期値 | アクセス修飾子 |
-|----------|-----|-----|-----------------|
-| `waitHour` | `int` | `0`   | `public`  | 
-
-| メソッド名 | 引数のリスト | 戻り値の型 | アクセス修飾子 | 処理内容 |
+| フィールド名 | 型 | 初期値 | アクセス修飾子 | 説明 |
 | :--- | :--- | :--- | :--- | :--- |
-| `getReactionTime` | `Date now` | `String` | `public` | 引数 `now` の日時から `waitHour` 時間後の日時を求め、`"M/d HH時mm分ss秒"` の形式（例：`"7/3 18時22分05秒"`）の文字列にして返す。 |
+| `waitHour` | `int` | `0` | `public` | インキュベータ内で放置する時間（単位：時間） |
 
-> **【実装のルール・ヒント】**
-> * メソッド内で新たに `new Date()` を生成せず、必ず**引数 `now` で受け取った日時**を基準に計算すること。
-> * 経過時間は固定値（`31`）ではなく、必ず**フィールド `this.waitHour`** の値を使用すること。
-> * 表示書式は **月・日は1〜2桁（ゼロ埋めなし）**、**時（24時間制）・分・秒は2桁（ゼロ埋めあり）** とし、日付と時刻の間には**半角スペース1つ**を入れること（`SimpleDateFormat` のパターンは `"M/d HH時mm分ss秒"`）。
-> * 教科書の「練習問題15-4」と同様に `Calendar` と `SimpleDateFormat` を利用する方法のほか、`now.toInstant()` から `LocalDateTime` と `DateTimeFormatter` に変換して計算しても構いません。
-
+| メソッド名 | 引数のリスト | 戻り値 | アクセス修飾子 | 処理内容 |
+| :--- | :--- | :--- | :--- | :--- |
+| `getReactionTime` | `LocalDateTime t1` | `String` | `public` | 引数で受け取った日時から `waitHour` 時間後の日時を計算し、`"M/d H時m分ss秒"` の書式で整形した文字列を返す（例：`"12/17 17時03分00秒"`）。 |
+> **【実装のヒント】**
+> * ファイルの先頭に `import java.time.*;` と `import java.time.format.*;`（または `import java.time.LocalDateTime;` と `import java.time.format.DateTimeFormatter;`）を記述すること。
+> * LMSの解説（`ProgCPra15x`）では日数の加算に `.plusDays(...)` を使っていますが、今回は**時間単位の加算**を行います。
+> * 日時を指定の書式で文字列に変換するには、`DateTimeFormatter.ofPattern("M/d H時m分ss秒")` で書式オブジェクトを作成し、加算後の `LocalDateTime` に対して `.format(...)` を呼び出します。
+> * パターン文字の `M`（月）・`d`（日）・`H`（24時間制の時）・`m`（分）は1桁のときゼロ埋めなし、`ss`（秒）は2桁ゼロ埋めになります。大文字・小文字を間違えないよう注意してください。
 ---
 
 ### 提出・編集対象ファイル
@@ -34,21 +34,21 @@
 
 ### ProgC2.java (変更・提出不要)
 ```java
-import java.util.Date;
+import java.time.LocalDateTime;
 
 public class ProgC2 {
-
     public static void main(String[] args) {
-        Observation o = new Observation();
-        o.waitHour = 31;
-        Date now = new Date();
-        System.out.println(o.getReactionTime(now));
+        Observation obs = new Observation();
+        obs.waitHour = 31;
+        LocalDateTime now = LocalDateTime.now();
+        System.out.println(obs.getReactionTime(now));
     }
-
 }
 ```
 
-### 実行結果の例 （7月2日11時22分05秒 にプログラムを起動した場合）
+### 実行結果の例（2026年12月16日 10時03分00秒 に実行した場合）
 ```
-7/3 18時22分05秒
+12/17 17時03分00秒
 ```
+
+※ LocalDateTime.now() で現在時刻を取得しているため、実際の出力はプログラムを実行した日時から31時間後の時刻になります。
