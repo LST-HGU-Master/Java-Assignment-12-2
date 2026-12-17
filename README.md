@@ -13,7 +13,7 @@
 
 | メソッド名 | 引数のリスト | 戻り値 | アクセス修飾子 | 処理内容 |
 | :--- | :--- | :--- | :--- | :--- |
-| `getReactionTime` | `LocalDateTime t1` | `String` | `public` | 引数で受け取った日時から `waitHour` 時間後の日時を計算し、`"M/d H時m分ss秒"` の書式で整形した文字列を返す（例：`"12/17 17時03分00秒"`）。 |
+| `getReactionTime` | `LocalDateTime t1` | `String` | `public` | 引数で受け取った日時から `waitHour` 時間後の日時を計算し、`"M/d H時m分ss秒"` の書式で整形した文字列を返す（例：`"12/17 17時3分00秒"`）。 |
 > **【実装のヒント】**
 > * ファイルの先頭に `import java.time.*;` と `import java.time.format.*;`（または `import java.time.LocalDateTime;` と `import java.time.format.DateTimeFormatter;`）を記述すること。
 > * LMSの解説（`ProgCPra15x`）では日数の加算に `.plusDays(...)` を使っていますが、今回は**時間単位の加算**を行います。
@@ -46,7 +46,7 @@ public class ProgC2 {
 
 ### 実行結果の例（2026年12月16日 10時03分00秒 に実行した場合）
 ```
-12/17 17時03分00秒
+12/17 17時3分00秒
 ```
 
 ※ LocalDateTime.now() で現在時刻を取得しているため、実際の出力はプログラムを実行した日時から31時間後の時刻になります。
